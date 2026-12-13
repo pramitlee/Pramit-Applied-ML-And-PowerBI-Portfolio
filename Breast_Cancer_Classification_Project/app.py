@@ -145,10 +145,20 @@ st.markdown("""
 # LOAD TRAINED MODEL
 # =====================================================
 
+# LOAD TRAINED MODEL
+# =====================================================
+import warnings
+from sklearn.exceptions import InconsistentVersionWarning
+
+warnings.filterwarnings("ignore", category=InconsistentVersionWarning)
+
 MODEL_PATH = Path(__file__).parent / "breast_cancer_svm.pkl"
 
 model = joblib.load(MODEL_PATH)
 
+# Fix for old scikit-learn version compatibility
+if not hasattr(model, "positive"):
+    model.positive = False
 # =====================================================
 # HEADER
 # =====================================================
