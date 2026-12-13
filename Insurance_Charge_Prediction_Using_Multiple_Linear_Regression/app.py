@@ -96,10 +96,14 @@ if submitted:
 
     # Feature order must match the model's training data:
     # age, sex, bmi, children, smoker, region
-    input_data = pd.DataFrame(
-        [[age, sex, bmi, children, smoker, region]],
-        columns=["age", "sex", "bmi", "children", "smoker", "region"]
-    )
+    input_data = pd.DataFrame({
+        "age": [age],
+        "sex": [sex],
+        "bmi": [bmi],
+        "children": [children],
+        "smoker": [smoker],
+        "region": [region]
+    })
 
     try:
         prediction = model.predict(input_data)[0]
