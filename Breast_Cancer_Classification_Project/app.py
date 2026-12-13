@@ -159,6 +159,13 @@ model = joblib.load(MODEL_PATH)
 # Fix for old scikit-learn version compatibility
 if not hasattr(model, "positive"):
     model.positive = False
+if not hasattr(model, "_probA"):
+    model._probA = np.array([])
+if not hasattr(model, "_probB"):
+    model._probB = np.array([])
+# Fix for old scikit-learn version compatibility
+if not hasattr(model, "positive"):
+    model.positive = False
 # =====================================================
 # HEADER
 # =====================================================
