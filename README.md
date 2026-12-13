@@ -5,9 +5,9 @@ Welcome to my Data Science and Machine Learning portfolio! This repository conta
 ### 🚀 Live Applications
 Click the links below to interact with the deployed models:
 
-*   **🩺 Breast Cancer Classification (SVM):** [Open Live App]([PASTE_LINK_HERE](https://pramit-applied-ml-and-powerbi-portfolio-jqgtasfccvwyzanamr8twr.streamlit.app/)) 
+*   **🩺 Breast Cancer Classification (SVM):** [Open Live App](https://pramit-applied-ml-and-powerbi-portfolio-jqgtasfccvwyzanamr8twr.streamlit.app/)
     *   *Tech Stack: Python, Scikit-Learn, Streamlit*
-*   **💰 Insurance Charge Prediction (Linear Regression):** [Open Live App]([PASTE_LINK_HERE](https://pramit-applied-ml-and-powerbi-portfolio-rfxecacajwazznlgrjnzm5.streamlit.app/))
+*   **💰 Insurance Charge Prediction (Linear Regression):** [Open Live App](https://pramit-applied-ml-and-powerbi-portfolio-rfxecacajwazznlgrjnzm5.streamlit.app/)
     *   *Tech Stack: Python, Scikit-Learn, Streamlit*
 
 ---
