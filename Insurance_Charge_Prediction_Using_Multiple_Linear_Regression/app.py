@@ -9,7 +9,7 @@ import streamlit as st
 # --------------------------------------------------
 @st.cache_resource
 def load_model():
-    return joblib.load("insurance_pred.pkl")
+    return joblib.load("Insurance_Charge_Prediction_Using_Multiple_Linear_Regression/insurance_pred.pkl")
 
 
 model = load_model()
