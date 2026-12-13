@@ -8,9 +8,22 @@ import streamlit as st
 # Keep insurance_pred.pkl in the same folder as app.py.
 # --------------------------------------------------
 @st.cache_resource
+@st.cache_resource
 def load_model():
-    return joblib.load("Insurance_Charge_Prediction_Using_Multiple_Linear_Regression/insurance_pred.pkl")
-
+    import warnings
+    from sklearn.exceptions import InconsistentVersionWarning
+    
+    # Suppress the version warning
+    warnings.filterwarnings("ignore", category=InconsistentVersionWarning)
+    
+    # Load the model and manually inject the missing 'positive' attribute
+    model = joblib.load("Insurance_Charge_Prediction_Using_Multiple_Linear_Regression/insurance_pred.pkl")
+    
+    # Fix for the old 0.22.1 pickle file
+    if not hasattr(model, "positive"):
+        model.positive = False
+        
+    return model
 
 model = load_model()
 
