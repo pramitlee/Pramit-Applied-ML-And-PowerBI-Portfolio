@@ -34,10 +34,9 @@ Click the links below to interact with the deployed models:
 *   **Business Intelligence:** Power BI
 *   **Tools:** Jupyter Notebook, Git, GitHub
 
-## ⚙️ How to Run Locally
-
-If you want to run any of the Streamlit apps locally, follow these steps:
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/pramitlee/Pramit-Applied-ML-And-PowerBI-Portfolio.git
+### ⚙️ How to Run Locally
+To run any of the Streamlit apps locally:
+1. Clone the repository.
+2. Navigate to the project folder (e.g., `cd Breast_Cancer_Classification_Project`).
+3. Install dependencies: `pip install -r requirements.txt`
+4. Run the app: `streamlit run app.py
