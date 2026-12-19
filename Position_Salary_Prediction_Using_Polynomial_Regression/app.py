@@ -1,5 +1,7 @@
 import streamlit as st
 import joblib
+import sys
+from sklearn import preprocessing
 import numpy as np
 import os
 
@@ -25,7 +27,8 @@ current_dir = os.path.dirname(os.path.abspath(__file__))
 def load_models():
     poly_path = os.path.join(current_dir, "poly_features.pkl")
     model_path = os.path.join(current_dir, "linear_model.pkl")
-    
+    # Map old module path to new module
+sys.modules['sklearn.preprocessing._data'] = preprocessing
     poly_model = joblib.load(poly_path)
     linear_model = joblib.load(model_path)
     
