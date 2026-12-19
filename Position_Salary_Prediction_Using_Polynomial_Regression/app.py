@@ -33,10 +33,20 @@ def load_models():
     poly_model = joblib.load(poly_path)
     linear_model = joblib.load(model_path)
 
-    # Patch for old scikit-learn version compatibility
+    # ---- Patch all legacy PolynomialFeatures attributes ----
     if not hasattr(poly_model, "_n_out_full"):
         poly_model._n_out_full = poly_model.n_output_features_
 
+    if not hasattr(poly_model, "_max_degree"):
+        poly_model._max_degree = poly_model.degree
+
+    if not hasattr(poly_model, "_min_degree"):
+        poly_model._min_degree = 0
+
+    if not hasattr(poly_model, "n_input_features_"):
+        poly_model.n_input_features_ = 1
+
+    # ---- Patch legacy LinearRegression attributes ----
     if not hasattr(linear_model, "positive"):
         linear_model.positive = False
 
