@@ -34,6 +34,9 @@ def load_models():
     linear_model = joblib.load(model_path)
 
     # Patch for old scikit-learn version compatibility
+    if not hasattr(poly_model, "_n_out_full"):
+        poly_model._n_out_full = poly_model.n_output_features_
+
     if not hasattr(linear_model, "positive"):
         linear_model.positive = False
 
