@@ -9,7 +9,7 @@ Click the links below to interact with the deployed models:
     *   *Tech Stack: Python, Scikit-Learn, Streamlit*
 *   **💰 Insurance Charge Prediction (Linear Regression):** [Open Live App](https://pramit-applied-ml-and-powerbi-portfolio-rfxecacajwazznlgrjnzm5.streamlit.app/)
     *   *Tech Stack: Python, Scikit-Learn, Streamlit*
-*   **💼 Position Salary Prediction (Polynomial Regression):** [Open Live App](PASTE_SALARY_LINK_HERE)
+*   **💼 Position Salary Prediction (Polynomial Regression):** [Open Live App](https://pramit-applied-ml-and-powerbi-portfolio-ahdvtbytmnpguynndwoz4r.streamlit.app/))
     *   *Tech Stack: Python, Scikit-Learn, Streamlit*
 
 ---
