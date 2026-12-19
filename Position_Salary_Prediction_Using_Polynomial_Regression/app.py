@@ -159,7 +159,6 @@ def load_models():
     poly_model = joblib.load(poly_path)
     linear_model = joblib.load(model_path)
 
-    # Patch legacy PolynomialFeatures attributes
     if not hasattr(poly_model, "_n_out_full"):
         poly_model._n_out_full = poly_model.n_output_features_
     if not hasattr(poly_model, "_max_degree"):
@@ -168,8 +167,6 @@ def load_models():
         poly_model._min_degree = 0
     if not hasattr(poly_model, "n_input_features_"):
         poly_model.n_input_features_ = 1
-
-    # Patch legacy LinearRegression attribute
     if not hasattr(linear_model, "positive"):
         linear_model.positive = False
 
@@ -177,17 +174,14 @@ def load_models():
 
 poly_model, linear_model = load_models()
 
-# Get the actual polynomial degree dynamically
-poly_degree = getattr(poly_model, "degree", 4)
-
 # =====================================================
-# HEADER (uses dynamic degree)
+# HEADER (No degree mentioned)
 # =====================================================
-st.markdown(f"""
+st.markdown("""
 <div class="header-container">
     <div>
         <div class="header-title">Position Salary Prediction</div>
-        <div class="header-subtitle">Polynomial Regression (Degree {poly_degree}) · Compensation Analytics</div>
+        <div class="header-subtitle">Compensation Analytics · Predictive Model</div>
     </div>
     <div class="header-badge">ML Model · Live</div>
 </div>
@@ -253,7 +247,7 @@ with right_col:
 
             st.markdown(f'<div class="metric-row"><span class="label">Selected Level</span><span class="value">{level:.1f}</span></div>', unsafe_allow_html=True)
             st.markdown(f'<div class="metric-row"><span class="label">Approx. Position</span><span class="value">{title}</span></div>', unsafe_allow_html=True)
-            st.markdown(f'<div class="metric-row"><span class="label">Model</span><span class="value">Polynomial Regression (deg {poly_degree})</span></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="metric-row"><span class="label">Model</span><span class="value">Polynomial Regression</span></div>', unsafe_allow_html=True)
             st.markdown(f'<div class="metric-row"><span class="label">Input Features</span><span class="value">Position Level</span></div>', unsafe_allow_html=True)
 
         except Exception as e:
@@ -270,6 +264,6 @@ with right_col:
 # =====================================================
 st.markdown("""
 <div class="footer">
-    Position Salary Prediction · Polynomial Regression Project · Developed with Python & Streamlit
+    Position Salary Prediction · Compensation Analytics · Developed with Python & Streamlit
 </div>
 """, unsafe_allow_html=True)
